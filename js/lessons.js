@@ -61,7 +61,17 @@ const labelFor = (f) => {
 form.addEventListener('submit', async (e) => {
   e.preventDefault();
   status.className = 'form-status';
-  const fail = (msg, focus) => { status.textContent = msg; status.classList.add('err'); focus?.focus(); };
+  form.querySelectorAll('.has-error').forEach((n) => n.classList.remove('has-error'));
+  form.querySelectorAll('.field-err').forEach((n) => n.remove());
+  const fail = (msg, focus) => {
+    status.textContent = msg;
+    status.classList.add('err');
+    const group = focus?.closest('fieldset, .field');
+    group?.classList.add('has-error');
+    group?.append(el('p', 'field-err', msg));
+    (group ?? status).scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    focus?.focus({ preventScroll: true });
+  };
   if (!picked.size) return fail('Pick at least one instrument.', chipBoxes[LESSONS[0]]);
   const bad = [...form.elements].find((f) => f.willValidate && !f.checkValidity());
   if (bad) return fail(`Please check “${labelFor(bad)}”.`, bad);
