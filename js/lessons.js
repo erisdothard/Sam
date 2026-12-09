@@ -8,6 +8,28 @@ const el = (tag, cls, text) => {
   return n;
 };
 
+// Each key plays a note when tapped (C major scale, one note per key).
+const NOTES = [60, 62, 64, 65, 67, 69, 71, 72];
+let actx = null;
+function playNote(i) {
+  try {
+    actx ??= new (window.AudioContext || window.webkitAudioContext)();
+    if (actx.state === 'suspended') actx.resume();
+    const t = actx.currentTime;
+    const f = 440 * 2 ** ((NOTES[i] - 69) / 12);
+    const g = actx.createGain();
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(0.25, t + 0.01);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 1.1);
+    g.connect(actx.destination);
+    [[f, 'triangle', 1], [f * 2, 'sine', 0.25]].forEach(([fr, type, lvl]) => {
+      const o = actx.createOscillator(); const og = actx.createGain();
+      o.type = type; o.frequency.value = fr; og.gain.value = lvl;
+      o.connect(og).connect(g); o.start(t); o.stop(t + 1.2);
+    });
+  } catch { /* audio unavailable: picking still works */ }
+}
+
 // Keys and instrument chips are two views of one selection.
 const picked = new Set();
 const keysEl = $('#pick-keys');
@@ -16,14 +38,14 @@ const out = $('#pick-out');
 const keyBtns = {};
 const chipBoxes = {};
 
-LESSONS.forEach((name) => {
+LESSONS.forEach((name, idx) => {
   const li = el('li', 'key');
   const b = el('button', 'key-btn');
   b.type = 'button';
   b.setAttribute('aria-pressed', 'false');
   b.append(el('span', 'key-name', name));
   if (LESSON_NOTES[name]) b.append(el('span', 'key-note', LESSON_NOTES[name]));
-  b.addEventListener('click', () => toggle(name));
+  b.addEventListener('click', () => { playNote(idx); toggle(name); });
   li.append(b);
   keysEl.append(li);
   keyBtns[name] = b;

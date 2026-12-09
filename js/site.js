@@ -23,6 +23,7 @@ LAYER_IDS.forEach((id, i) => {
   b.type = 'button';
   b.setAttribute('aria-pressed', 'false');
   b.dataset.layer = id;
+  b.style.setProperty('--i', i);
   b.innerHTML = `<span class="led" aria-hidden="true"></span><span class="pad-pat" aria-hidden="true"></span><span class="pad-n">0${i + 1}</span><span class="pad-l"></span>`;
   b.querySelector('.pad-l').textContent = LABELS[id];
   const pat = b.querySelector('.pad-pat');
@@ -271,12 +272,54 @@ CREDITS.forEach((c) => {
   creditsEl.append(li);
 });
 
+/* ---------- Loop builds as it scrolls in ---------- */
+if (!reduceMotion && 'IntersectionObserver' in window) {
+  tracksEl.classList.add('pre');
+  const lo = new IntersectionObserver(([en]) => {
+    if (!en.isIntersecting) return;
+    tracksEl.classList.remove('pre');
+    tracksEl.classList.add('intro');
+    lo.disconnect();
+    setTimeout(() => tracksEl.classList.remove('intro'), 2000);
+  }, { threshold: 0.45 });
+  lo.observe(tracksEl);
+}
+
+/* ---------- Tilt toward the pointer (desktop only) ---------- */
+if (!reduceMotion && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  const MAX = 6;
+  document.querySelectorAll('.print, .pedal').forEach((card) => {
+    card.addEventListener('pointermove', (e) => {
+      const r = card.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5;
+      const y = (e.clientY - r.top) / r.height - 0.5;
+      card.style.setProperty('--ry', `${(x * MAX * 2).toFixed(2)}deg`);
+      card.style.setProperty('--rx', `${(-y * MAX * 2).toFixed(2)}deg`);
+    });
+    card.addEventListener('pointerleave', () => { card.style.setProperty('--rx', '0deg'); card.style.setProperty('--ry', '0deg'); });
+  });
+}
+
+/* ---------- Videos: thumbnail until tapped, then the YouTube player ---------- */
+document.querySelectorAll('.vid-btn').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const id = btn.dataset.id;
+    if (!/^[\w-]{11}$/.test(id)) return;
+    const f = document.createElement('iframe');
+    f.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&playsinline=1&rel=0`;
+    f.title = btn.getAttribute('aria-label').replace('Play video: ', '');
+    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    f.allowFullscreen = true;
+    btn.replaceWith(f);
+  });
+});
+
 /* ---------- Reveal on scroll ---------- */
 if (!reduceMotion && 'IntersectionObserver' in window) {
   const io = new IntersectionObserver((entries) => {
     for (const en of entries) if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); setTimeout(() => en.target.classList.remove('reveal', 'in'), 1100); }
   }, { threshold: 0.15 });
-  document.querySelectorAll('.sec-head, .pedal, .key, .rate, .show, .tape li, .media-links li').forEach((n) => {
+  document.querySelectorAll('.sec-head, .pedal, .key, .rate, .show, .tape li, .media-links li, .vid').forEach((n) => {
     n.classList.add('reveal');
     io.observe(n);
   });

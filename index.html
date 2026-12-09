@@ -25,7 +25,8 @@
         <li><a href="/#about"><i>05</i>About</a></li>
       </ul>
     </nav>
-    <a class="pill" href="/#book-form">Book Sam</a>
+    <a class="pill pill-line" href="/lessons.html#lesson-form">Lessons</a>
+    <a class="pill" href="/#book-form">Book<span class="hide-sm">&nbsp;Sam</span></a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav"><span class="bars" aria-hidden="true"></span>Menu</button>
   </header>
 
@@ -39,7 +40,7 @@
           <p class="tagline">Multi-instrumentalist, live-loop performer, and music teacher in the Colorado mountains.</p>
           <div class="hero-ctas">
             <a class="btn btn-ink" href="#book">Book a live set</a>
-            <a class="btn btn-line" href="/lessons.html">Take lessons</a>
+            <a class="btn btn-orange" href="/lessons.html">Take lessons</a>
           </div>
         </div>
         <figure class="print print-hero">
@@ -79,12 +80,14 @@
       <header class="sec-head">
         <span class="sec-num">01</span>
         <h2 id="live-title">Live</h2>
+        <p class="sec-aside">Upcoming and past shows</p>
       </header>
       <div class="show-tabs" role="tablist" aria-label="Shows">
         <button role="tab" id="tab-up" aria-selected="true" aria-controls="shows">Upcoming</button>
         <button role="tab" id="tab-past" aria-selected="false" aria-controls="shows">Past</button>
       </div>
       <ol class="shows" id="shows" role="tabpanel" aria-live="polite"></ol>
+      <p class="shows-follow">New dates are announced on Instagram. <a href="https://www.instagram.com/samuelshoyer/" target="_blank" rel="noopener">Follow @samuelshoyer ↗</a></p>
     </section>
 
     <!-- BOOK -->
@@ -92,6 +95,7 @@
       <header class="sec-head">
         <span class="sec-num">02</span>
         <h2 id="book-title">Book</h2>
+        <p class="sec-aside">4 sets · venues, bars, weddings, events</p>
         <p class="sec-lede">Available for venues, bars, weddings, and events. Pick a set.</p>
       </header>
       <div class="pedals" id="pedals"><!-- built by js --></div>
@@ -135,6 +139,7 @@
       <header class="sec-head">
         <span class="sec-num">03</span>
         <h2 id="lessons-title">Lessons</h2>
+        <p class="sec-aside">8 instruments · all ages · all levels</p>
         <p class="sec-lede">All ages, all experience levels. Studio in Silver Plume, serving Denver, Golden, Evergreen, Clear Creek County, and Summit County.</p>
       </header>
       <ul class="keys" id="keys"><!-- built by js --></ul>
@@ -151,16 +156,17 @@
       <header class="sec-head">
         <span class="sec-num">04</span>
         <h2 id="media-title">Media</h2>
+        <p class="sec-aside">Watch Sam build songs live</p>
       </header>
       <ul class="media-links">
         <li><a href="https://www.youtube.com/@SamShoyerMusic" target="_blank" rel="noopener"><span class="ml-k">YouTube</span><span class="ml-v">Sam Shoyer Music</span><span class="ml-a" aria-hidden="true">↗</span></a></li>
         <li><a href="https://www.instagram.com/samuelshoyer/" target="_blank" rel="noopener"><span class="ml-k">Instagram</span><span class="ml-v">@samuelshoyer</span><span class="ml-a" aria-hidden="true">↗</span></a></li>
       </ul>
-      <div class="photo-row">
-        <img class="art" src="img/stage.svg" width="1200" height="900" loading="lazy" alt="Illustration of a stage under a mountain ridgeline">
-        <img class="art" src="img/keys.svg" width="1200" height="900" loading="lazy" alt="Illustration of keyboard keys">
-        <img class="art" src="img/loop.svg" width="1200" height="900" loading="lazy" alt="Illustration of loop rings">
-      </div>
+      <ul class="vids" id="vids">
+        <li class="vid"><button class="vid-btn" type="button" data-id="JJLRe1cOG0I" aria-label="Play video: Live on the RC-505"><img src="https://i.ytimg.com/vi/JJLRe1cOG0I/oar2.jpg" width="1080" height="1920" loading="lazy" alt=""><span class="vid-play" aria-hidden="true"></span></button><p class="vid-t">Live on the RC-505</p><p class="vid-s">Live instruments, no computer</p></li>
+        <li class="vid"><button class="vid-btn" type="button" data-id="iPdZoI-NYLY" aria-label="Play video: Live at Cabin Creek Brewing"><img src="https://i.ytimg.com/vi/iPdZoI-NYLY/oar2.jpg" width="1080" height="1920" loading="lazy" alt=""><span class="vid-play" aria-hidden="true"></span></button><p class="vid-t">Live at Cabin Creek Brewing</p><p class="vid-s">Improvising at a show</p></li>
+        <li class="vid"><button class="vid-btn" type="button" data-id="tCmpLhnmTyo" aria-label="Play video: Autumn Leaves"><img src="https://i.ytimg.com/vi/tCmpLhnmTyo/oar2.jpg" width="1080" height="1920" loading="lazy" alt=""><span class="vid-play" aria-hidden="true"></span></button><p class="vid-t">Autumn Leaves</p><p class="vid-s">Live sax loop</p></li>
+      </ul>
     </section>
 
     <!-- ABOUT -->
@@ -168,6 +174,7 @@
       <header class="sec-head">
         <span class="sec-num">05</span>
         <h2 id="about-title">About</h2>
+        <p class="sec-aside">Geneva → D.C. → Nashville → Silver Plume</p>
       </header>
       <div class="about">
         <div class="bio">
