@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sam Shoyer — Multi-instrumentalist, live-loop performer, music teacher</title>
+  <meta name="description" content="Multi-instrumentalist, live-loop performer, and music teacher in the Colorado mountains. Book a live set or take lessons in Silver Plume.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <a class="wordmark" href="/#top" aria-label="Sam Shoyer, home">SAM SHOYER<span>MUSIC</span></a>
+    <nav id="site-nav" aria-label="Main navigation">
+      <ul>
+        <li><a href="/#live"><i>01</i>Live</a></li>
+        <li><a href="/#book"><i>02</i>Book</a></li>
+        <li><a class="nav-hot" href="/lessons.html"><i>03</i>Lessons</a></li>
+        <li><a href="/#media"><i>04</i>Media</a></li>
+        <li><a href="/#about"><i>05</i>About</a></li>
+      </ul>
+    </nav>
+    <a class="pill" href="/#book-form">Book Sam</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav"><span class="bars" aria-hidden="true"></span>Menu</button>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero" id="top" aria-labelledby="hero-name">
+      <p class="eyebrow">Live-loop performer · Silver Plume, Colorado</p>
+      <h1 id="hero-name" class="hero-name"><span>Sam</span><span>Shoyer</span></h1>
+      <div class="hero-row">
+        <div class="hero-copy">
+          <p class="tagline">Multi-instrumentalist, live-loop performer, and music teacher in the Colorado mountains.</p>
+          <div class="hero-ctas">
+            <a class="btn btn-ink" href="#book">Book a live set</a>
+            <a class="btn btn-line" href="/lessons.html">Take lessons</a>
+          </div>
+        </div>
+        <figure class="print print-hero">
+          <img class="art" src="img/rig.svg" width="800" height="1000" alt="Illustration of a pedalboard and loop station rig" fetchpriority="high">
+          <figcaption>Sax · guitar · bass · keys · synth · drum machine</figcaption>
+        </figure>
+      </div>
+      <canvas class="ridge" id="ridge" aria-hidden="true"></canvas>
+    </section>
+
+    <!-- LOOPER -->
+    <section class="looper-wrap" aria-labelledby="looper-title">
+      <div class="looper-head">
+        <h2 id="looper-title">One player.<br>Six instruments.<br><em>Built live.</em></h2>
+        <p>Every show starts from silence. Sam records a phrase, loops it, and stacks the next part on top until one person sounds like a full band. Try it: press the pads and stack the parts.</p>
+      </div>
+
+      <div class="looper" id="looper">
+        <div class="looper-display" aria-live="polite">
+          <span class="lcd"><b id="lcd-bar">BAR 1.1</b></span>
+          <span class="lcd">96 BPM</span>
+          <span class="lcd">D DORIAN</span>
+          <span class="lcd lcd-layers" id="lcd-layers">0 / 6 LAYERS</span>
+        </div>
+        <div class="steps" id="steps" aria-hidden="true"></div>
+        <div class="tracks" id="tracks"><!-- built by js --></div>
+        <div class="switches">
+          <button class="footswitch" id="fs-all" type="button"><span class="cap"></span>Stack all</button>
+          <button class="footswitch" id="fs-stop" type="button"><span class="cap"></span>Stop</button>
+        </div>
+        <p class="looper-note">Sketch loop synthesized by your browser. It's not a recording of Sam. Hear the real thing on <a href="https://www.youtube.com/@SamShoyerMusic" target="_blank" rel="noopener">YouTube</a>.</p>
+      </div>
+    </section>
+
+    <!-- LIVE -->
+    <section class="section paper" id="live" aria-labelledby="live-title">
+      <header class="sec-head">
+        <span class="sec-num">01</span>
+        <h2 id="live-title">Live</h2>
+      </header>
+      <div class="show-tabs" role="tablist" aria-label="Shows">
+        <button role="tab" id="tab-up" aria-selected="true" aria-controls="shows">Upcoming</button>
+        <button role="tab" id="tab-past" aria-selected="false" aria-controls="shows">Past</button>
+      </div>
+      <ol class="shows" id="shows" role="tabpanel" aria-live="polite"></ol>
+    </section>
+
+    <!-- BOOK -->
+    <section class="section ink" id="book" aria-labelledby="book-title">
+      <header class="sec-head">
+        <span class="sec-num">02</span>
+        <h2 id="book-title">Book</h2>
+        <p class="sec-lede">Available for venues, bars, weddings, and events. Pick a set.</p>
+      </header>
+      <div class="pedals" id="pedals"><!-- built by js --></div>
+      <p class="session">Also available for hire as a live and session instrumentalist on <strong>alto saxophone, guitar, bass, keyboards, synth, and vocals.</strong></p>
+
+      <form class="book-form" id="book-form" novalidate>
+        <h3>Check availability</h3>
+        <div class="field">
+          <label for="f-name">Name</label>
+          <input id="f-name" name="name" autocomplete="name" required maxlength="120">
+        </div>
+        <div class="field">
+          <label for="f-email">Email</label>
+          <input id="f-email" name="email" type="email" autocomplete="email" required maxlength="200">
+        </div>
+        <div class="field">
+          <label for="f-set">Set</label>
+          <select id="f-set" name="set" required></select>
+        </div>
+        <div class="field">
+          <label for="f-date">Event date</label>
+          <input id="f-date" name="date" type="date">
+        </div>
+        <div class="field field-wide">
+          <label for="f-where">Venue or location</label>
+          <input id="f-where" name="where" maxlength="200">
+        </div>
+        <div class="field field-wide">
+          <label for="f-msg">Details</label>
+          <textarea id="f-msg" name="message" rows="4" maxlength="2000"></textarea>
+        </div>
+        <div class="form-foot">
+          <button class="btn btn-signal" type="submit">Send request</button>
+          <p class="form-status" id="form-status" role="status"></p>
+        </div>
+      </form>
+    </section>
+
+    <!-- LESSONS -->
+    <section class="section paper" id="lessons" aria-labelledby="lessons-title">
+      <header class="sec-head">
+        <span class="sec-num">03</span>
+        <h2 id="lessons-title">Lessons</h2>
+        <p class="sec-lede">All ages, all experience levels. Studio in Silver Plume, serving Denver, Golden, Evergreen, Clear Creek County, and Summit County.</p>
+      </header>
+      <ul class="keys" id="keys"><!-- built by js --></ul>
+      <div class="rates">
+        <div class="rate"><span class="amt">$35</span><span class="per">½ hour · solo</span></div>
+        <div class="rate"><span class="amt">$60</span><span class="per">1 hour · solo</span></div>
+        <div class="rate rate-group"><span class="amt">$20</span><span class="per">per student / hour · groups of 3–8</span></div>
+      </div>
+      <div class="lessons-cta"><a class="btn btn-ink" href="/lessons.html#lesson-form">Book a lesson</a><a class="btn btn-line" href="/lessons.html">Lesson details</a></div>
+    </section>
+
+    <!-- MEDIA -->
+    <section class="section ink" id="media" aria-labelledby="media-title">
+      <header class="sec-head">
+        <span class="sec-num">04</span>
+        <h2 id="media-title">Media</h2>
+      </header>
+      <ul class="media-links">
+        <li><a href="https://www.youtube.com/@SamShoyerMusic" target="_blank" rel="noopener"><span class="ml-k">YouTube</span><span class="ml-v">Sam Shoyer Music</span><span class="ml-a" aria-hidden="true">↗</span></a></li>
+        <li><a href="https://www.instagram.com/samuelshoyer/" target="_blank" rel="noopener"><span class="ml-k">Instagram</span><span class="ml-v">@samuelshoyer</span><span class="ml-a" aria-hidden="true">↗</span></a></li>
+      </ul>
+      <div class="photo-row">
+        <img class="art" src="img/stage.svg" width="1200" height="900" loading="lazy" alt="Illustration of a stage under a mountain ridgeline">
+        <img class="art" src="img/keys.svg" width="1200" height="900" loading="lazy" alt="Illustration of keyboard keys">
+        <img class="art" src="img/loop.svg" width="1200" height="900" loading="lazy" alt="Illustration of loop rings">
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="section paper" id="about" aria-labelledby="about-title">
+      <header class="sec-head">
+        <span class="sec-num">05</span>
+        <h2 id="about-title">About</h2>
+      </header>
+      <div class="about">
+        <div class="bio">
+          <p class="bio-lead">Sam Shoyer is a multi-instrumentalist, live-looping artist, and music educator based in the mountains of Colorado. Blending rock, pop, soul, folk, and jam music, Sam builds full-band arrangements live on stage, layering guitar, bass, keyboards, synthesizers, vocals, harmonica, alto saxophone, and drums into a dynamic, one-of-a-kind performance.</p>
+          <p>Born in Geneva, Switzerland, and raised in Washington, D.C., Sam began his musical journey studying alto saxophone at the Levine School of Music Conservatory. After high school, he moved to Hawaii to work as a SCUBA guide, where he also began busking on the streets of Honolulu. A year later, he set off to hike the Pacific Crest Trail, meeting a Nashville songwriter along the way who helped inspire his next chapter. In 2017, Sam moved to Nashville, spending three years performing and touring with artists and bands including Everyday Museum, COCO, Austin Campbell, and Habilis.</p>
+          <p>Today, Sam calls Silver Plume, Colorado, home, where he performs, teaches, and develops after-school music programs. Whether building a song from scratch on stage or helping a student discover their own musical voice, his approach is rooted in the same belief: music is at its best when it brings people together. For Sam, it's all about the joy of playing, the freedom to explore, and the connections made from music.</p>
+        </div>
+        <aside class="credits" aria-labelledby="credits-title">
+          <h3 id="credits-title">Credits</h3>
+          <ol class="tape" id="credits"><!-- built by js --></ol>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p class="foot-name">Sam Shoyer</p>
+    <p>Silver Plume, Colorado</p>
+    <p><a href="https://www.youtube.com/@SamShoyerMusic" target="_blank" rel="noopener">YouTube</a> · <a href="https://www.instagram.com/samuelshoyer/" target="_blank" rel="noopener">Instagram</a> · <a href="#book-form">Booking</a></p>
+  </footer>
+
+  <script type="module" src="js/nav.js"></script>
+  <script type="module" src="js/site.js"></script>
+</body>
+</html>

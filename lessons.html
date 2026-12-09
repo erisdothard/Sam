@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lessons — Sam Shoyer</title>
+  <meta name="description" content="Saxophone, guitar, bass, keyboard, synth, band, music production, and looping lessons with Sam Shoyer. All ages, all levels. Studio in Silver Plume, Colorado.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body class="page-lessons">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar">
+    <a class="wordmark" href="/#top" aria-label="Sam Shoyer, home">SAM SHOYER<span>MUSIC</span></a>
+    <nav id="site-nav" aria-label="Main navigation">
+      <ul>
+        <li><a href="/#live"><i>01</i>Live</a></li>
+        <li><a href="/#book"><i>02</i>Book</a></li>
+        <li><a class="nav-hot" href="/lessons.html" aria-current="page"><i>03</i>Lessons</a></li>
+        <li><a href="/#media"><i>04</i>Media</a></li>
+        <li><a href="/#about"><i>05</i>About</a></li>
+      </ul>
+    </nav>
+    <a class="pill" href="/#book-form">Book Sam</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav"><span class="bars" aria-hidden="true"></span>Menu</button>
+  </header>
+
+  <main id="main">
+    <section class="l-hero" aria-labelledby="l-title">
+      <p class="eyebrow">Studio in Silver Plume · all ages · all levels</p>
+      <h1 id="l-title" class="l-title">Lessons<span>with Sam</span></h1>
+      <div class="l-intro">
+        <p class="tagline">Learn from a Berklee-trained multi-instrumentalist who builds full-band songs live, one instrument at a time.</p>
+        <p class="l-area">Serving <strong>Denver, Golden, Evergreen, Clear Creek County, and Summit County.</strong></p>
+        <a class="btn btn-ink" href="#lesson-form">Request a lesson</a>
+      </div>
+    </section>
+
+    <section class="section paper l-pick" aria-labelledby="pick-title">
+      <header class="sec-head">
+        <span class="sec-num">01</span>
+        <h2 id="pick-title">Pick</h2>
+        <p class="sec-lede">Tap the keys for what you want to learn. Pick as many as you like.</p>
+      </header>
+      <ul class="keys keys-pick" id="pick-keys"><!-- built by js --></ul>
+      <p class="pick-out" id="pick-out" aria-live="polite">Nothing picked yet.</p>
+    </section>
+
+    <section class="section paper l-rates" aria-labelledby="rates-title">
+      <header class="sec-head">
+        <span class="sec-num">02</span>
+        <h2 id="rates-title">Rates</h2>
+      </header>
+      <div class="rates">
+        <div class="rate"><span class="amt">$35</span><span class="per">½ hour · solo</span></div>
+        <div class="rate"><span class="amt">$60</span><span class="per">1 hour · solo</span></div>
+        <div class="rate rate-group"><span class="amt">$20</span><span class="per">per student / hour · groups of 3–8</span></div>
+      </div>
+      <p class="rates-note">Band and group lessons are for groups of 3 to 8 students, at $20 per student per hour.</p>
+    </section>
+
+    <section class="section ink" id="lesson-form-wrap" aria-labelledby="req-title">
+      <header class="sec-head">
+        <span class="sec-num">03</span>
+        <h2 id="req-title">Request</h2>
+        <p class="sec-lede">Tell Sam what you want to learn. He'll get back to you with times.</p>
+      </header>
+      <form class="book-form" id="lesson-form" novalidate>
+        <h3>Lesson request</h3>
+        <fieldset class="field field-wide chips" id="f-instruments">
+          <legend>Instruments</legend>
+          <!-- built by js, synced with the keys -->
+        </fieldset>
+        <fieldset class="field chips">
+          <legend>Lesson</legend>
+          <label class="chip"><input type="radio" name="format" value="Solo, 30 min" required checked><span>Solo · 30 min · $35</span></label>
+          <label class="chip"><input type="radio" name="format" value="Solo, 60 min"><span>Solo · 60 min · $60</span></label>
+          <label class="chip"><input type="radio" name="format" value="Group"><span>Group · $20 / student / hr</span></label>
+        </fieldset>
+        <fieldset class="field chips">
+          <legend>Student</legend>
+          <label class="chip"><input type="radio" name="age" value="Kid" required><span>Kid</span></label>
+          <label class="chip"><input type="radio" name="age" value="Teen"><span>Teen</span></label>
+          <label class="chip"><input type="radio" name="age" value="Adult"><span>Adult</span></label>
+        </fieldset>
+        <fieldset class="field chips field-wide">
+          <legend>Experience</legend>
+          <label class="chip"><input type="radio" name="level" value="Brand new" required><span>Brand new</span></label>
+          <label class="chip"><input type="radio" name="level" value="Some experience"><span>Some experience</span></label>
+          <label class="chip"><input type="radio" name="level" value="Experienced"><span>Experienced</span></label>
+        </fieldset>
+        <div class="field">
+          <label for="l-name">Name</label>
+          <input id="l-name" name="name" autocomplete="name" required maxlength="120">
+        </div>
+        <div class="field">
+          <label for="l-email">Email</label>
+          <input id="l-email" name="email" type="email" autocomplete="email" required maxlength="200">
+        </div>
+        <div class="field">
+          <label for="l-phone">Phone (optional)</label>
+          <input id="l-phone" name="phone" type="tel" autocomplete="tel" maxlength="40">
+        </div>
+        <div class="field">
+          <label for="l-area">Area</label>
+          <select id="l-area" name="area" required>
+            <option value="Silver Plume studio">Silver Plume studio</option>
+            <option>Denver</option>
+            <option>Golden</option>
+            <option>Evergreen</option>
+            <option>Clear Creek County</option>
+            <option>Summit County</option>
+          </select>
+        </div>
+        <div class="field field-wide">
+          <label for="l-msg">Goals or questions</label>
+          <textarea id="l-msg" name="message" rows="4" maxlength="2000"></textarea>
+        </div>
+        <div class="form-foot">
+          <button class="btn btn-signal" type="submit">Send request</button>
+          <p class="form-status" id="l-status" role="status"></p>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p class="foot-name">Sam Shoyer</p>
+    <p>Silver Plume, Colorado</p>
+    <p><a href="https://www.youtube.com/@SamShoyerMusic" target="_blank" rel="noopener">YouTube</a> · <a href="https://www.instagram.com/samuelshoyer/" target="_blank" rel="noopener">Instagram</a> · <a href="/#book-form">Booking</a></p>
+  </footer>
+
+  <script type="module" src="js/nav.js"></script>
+  <script type="module" src="js/lessons.js"></script>
+</body>
+</html>
